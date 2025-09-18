@@ -1,36 +1,127 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Advanced Interactive Portfolio
+
+A highly memorable, dual-view portfolio website that starts with a realistic browser error illusion, transforms into an origami animation, and then offers two distinct experiences: a clean HR-friendly view and an advanced terminal interface for developers. Built with Next.js, TypeScript, and Tailwind CSS following the "Elegant Trojan Horse" principle.
+
+## 🎭 The Experience
+
+### 1. The Browser Error Illusion
+- **Realistic Error Page**: High-fidelity simulation of "This site can't be reached" error
+- **Origami Transformation**: The error page folds into an origami bird using Lottie animations
+- **Fly-Off Animation**: The bird performs a graceful exit using GSAP animations
+- **Accessibility**: Respects `prefers-reduced-motion` for users with motion sensitivity
+
+### 2. Dual Portfolio Views
+
+#### HR-Friendly View
+- **Clean Design**: Minimalist, professional layout with excellent typography
+- **Clear Sections**: About Me, Experience, Projects, and Contact
+- **Working Contact Form**: Integrated with Formspree for serverless form handling
+- **Results-Focused**: Project descriptions emphasize impact and business value
+- **Easy Navigation**: Simple switch to terminal view
+
+#### Tech-Focused View
+- **Interactive Terminal**: Fully functional command-line interface
+- **Advanced Commands**: Comprehensive set of developer-focused commands
+- **Command History**: Arrow key navigation through previous commands
+- **Technical Details**: Deep dive into projects, skills, and experience
+- **Authentic Experience**: Realistic terminal behavior and output
+
+## 🚀 Available Terminal Commands
+
+- `help` - Show all available commands
+- `whoami` - Display detailed developer information
+- `projects` - Show projects with technical specifications
+- `skills` - Display comprehensive technical skills
+- `experience` - Show work experience with details
+- `contact` - Contact information and methods
+- `coffee` - Buy me a coffee link
+- `resume` - Download resume
+- `gui` - Switch to HR-friendly view
+- `clear` - Clear the terminal
+- `history` - Show command history
+- `ls` - List available files/commands
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo-url>
+cd portfolio-main
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Run the development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
+### Customization
 
-To learn more about Next.js, take a look at the following resources:
+1. **Personal Information**: Update the terminal commands in `src/components/Terminal.tsx`
+2. **Contact Form**: Replace `YOUR_FORM_ID` in the contact command with your Formspree form ID
+3. **Buy Me a Coffee**: Update the link in the coffee command with your profile
+4. **Animation**: Replace `public/animations/origami.json` with your own Lottie animation
+5. **Styling**: Modify colors and fonts in `src/app/globals.css`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The easiest way to deploy is using [Vercel](https://vercel.com):
 
-## Deploy on Vercel
+1. Push your code to GitHub
+2. Connect your repository to Vercel
+3. Deploy with zero configuration
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+├── app/
+│   ├── globals.css      # Global styles and animations
+│   ├── layout.tsx       # Root layout with metadata
+│   └── page.tsx         # Main page component
+└── components/
+    ├── AnimatedLoader.tsx  # 404 → Animation → Reveal sequence
+    └── Terminal.tsx        # Interactive terminal interface
+
+public/
+└── animations/
+    └── origami.json        # Lottie animation file
+```
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 15 with App Router
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Animations**: Lottie-web (origami), GSAP (transitions)
+- **Form Handling**: Formspree (configurable)
+- **Accessibility**: WCAG compliant with reduced motion support
+- **Performance**: Optimized for Core Web Vitals
+
+## Performance
+
+- Optimized for Core Web Vitals
+- Static generation for fast loading
+- Responsive images and lazy loading
+- Minimal bundle size
+
+## License
+
+MIT License - feel free to use this template for your own portfolio!
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
